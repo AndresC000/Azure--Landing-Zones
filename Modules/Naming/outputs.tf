@@ -14,3 +14,8 @@ output "key_vault_lock_name" {
     value = local.kv_lock_name
 }
 
+output "budget_name" {
+    value = local.budget_name
+  
+}
+

@@ -19,12 +19,12 @@ resource "azurerm_management_lock" "key_vault_lock" {
 }
 
 resource "azurerm_security_center_subscription_pricing" "keyvault" {
-    resource_type = "KeyVault"
+    resource_type = "KeyVaults"
   tier = "Standard"
   
 }
 resource "azurerm_security_center_subscription_pricing" "storage" {
-    resource_type = "storageAccounts"
+    resource_type = "StorageAccounts"
   tier = "Standard"
 }
 resource "azurerm_security_center_subscription_pricing" "virtualmachines" {
