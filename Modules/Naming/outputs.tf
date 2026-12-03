@@ -10,3 +10,7 @@ output "log_analytics_workspace_name" {
     value = local.law_name
 }
 
+output "key_vault_lock_name" {
+    value = local.kv_lock_name
+}
+
