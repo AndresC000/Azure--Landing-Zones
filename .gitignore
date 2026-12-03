@@ -1,0 +1,47 @@
+# ==========================================
+# TERRAFORM
+# ==========================================
+
+# Terraform initialization
+**/.terraform/
+
+# Terraform state files
+*.tfstate
+*.tfstate.*
+
+# Terraform variables (sensitive values)
+*.tfvars
+*.tfvars.json
+
+# Terraform plan files
+*.tfplan
+tfplan
+
+# Terraform crash logs
+crash.log
+crash.*.log
+
+# Terraform override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Terraform CLI configuration
+.terraformrc
+terraform.rc
+
+
+# ==========================================
+# VISUAL STUDIO CODE
+# ==========================================
+
+.vscode/
+
+
+# ==========================================
+# WINDOWS
+# ==========================================
+
+Thumbs.db
+Desktop.ini
