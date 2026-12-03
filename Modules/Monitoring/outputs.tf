@@ -6,3 +6,6 @@ output "action_group_name" {
   value = azurerm_monitor_action_group.action_group.name
 }
 
+output "email_address" {
+  value = var.email_address
+}

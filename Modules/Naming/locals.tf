@@ -8,7 +8,7 @@ locals {
 
  law_name= lower(format("law-%s-%s-%s", var.company, var.environment, var.landing_zone))
 
- budget_name = lower(format("law-%s-%s-%s", var.company, var.environment, var.landing_zone))
+ budget_name = lower(format("budget-%s-%s-%s", var.company, var.environment, var.landing_zone))
 
 }
 
