@@ -18,4 +18,19 @@ variable "key_vault_lock_name" {
     type        = string
 }
 
+variable "enable_purge_protection" {
+  description = "Enable Key Vault purge protection"
+  type        = bool
+  default     = true
+}
+variable "enable_key_vault_lock" {
+  description = "Enable Key Vault deletion lock"
+  type        = bool
+  default     = true
+}
+variable "enable_defender" {
+  description = "Enable Microsoft Defender paid plans"
+  type        = bool
+  default     = false
+}
 
