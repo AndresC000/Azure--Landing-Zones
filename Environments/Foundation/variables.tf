@@ -100,3 +100,26 @@ variable "start_date" {
 variable "end_date" {
   type = string
 }
+
+variable "enable_purge_protection" {
+  type    = bool
+  default = true
+}
+variable "enable_key_vault_lock" {
+  type    = bool
+  default = true
+}
+variable "enable_defender" {
+  type    = bool
+  default = false
+}
+
+variable "enable_identity" {
+  type = bool
+  default = true
+}
+
+variable "enable_governance" {
+  type = bool
+  default = true
+}

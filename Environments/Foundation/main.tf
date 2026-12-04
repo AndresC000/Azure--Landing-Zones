@@ -15,15 +15,19 @@ module "Subscription" {
 }
 
 module "Security" {
-  source              = "../../Modules/Security"
-  location            = var.location
-  resource_group_name = module.Subscription.resource_group_name
-  key_vault_name      = module.Naming.key_vault_name
-  key_vault_lock_name = module.Naming.key_vault_lock_name
+  source                  = "../../Modules/Security"
+  location                = var.location
+  resource_group_name     = module.Subscription.resource_group_name
+  key_vault_name          = module.Naming.key_vault_name
+  key_vault_lock_name     = module.Naming.key_vault_lock_name
+  enable_purge_protection = var.enable_purge_protection
+  enable_key_vault_lock   = var.enable_key_vault_lock
+  enable_defender         = var.enable_defender
 }
 
 module "Identity" {
   source                       = "../../Modules/Identity"
+  count = var.enable_identity ? 1 : 0
   subscription_id              = var.subscription_id
   lz_owner_display_name        = var.lz_owner_display_name
   lz_contributors_display_name = var.lz_contributors_display_name
@@ -35,6 +39,7 @@ module "Identity" {
 
 module "Governance" {
   source          = "../../Modules/Governance"
+  count = var.enable_governance ? 1 : 0
   subscription_id = var.subscription_id
   environment     = var.environment
   owner           = var.owner
