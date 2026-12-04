@@ -2,6 +2,13 @@ variable "subscription_id" {
   type = string
 }
 
+variable "create_management_group" {
+  type    = bool
+  default = true
+}
+
+
+
 variable "management_group_name" {
   type = string
 }

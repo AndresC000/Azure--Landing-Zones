@@ -18,3 +18,8 @@ variable "location" {
     description = "The location of the resource group."
     type        = string
 }
+
+variable "create_management_group" {
+    type = bool
+    default = true
+}

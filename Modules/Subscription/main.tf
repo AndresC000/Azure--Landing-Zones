@@ -1,4 +1,5 @@
 resource "azurerm_management_group" "management_group_name" {
+  count = var.create_management_group ? 1 : 0
   name = var.management_group_name
 }
 
