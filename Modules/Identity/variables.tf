@@ -31,3 +31,24 @@ variable "lz_readers_role_name" {
   description = "The name of the LZ Readers role"
   type        = string
 }
+
+### RBAC Avanzado
+variable "owner_scope" {
+  description = "Scope for owner RBAC assignment"
+  type = string
+  default = null
+}
+
+variable "contributors_scope" {
+  description = "Scope for contributors RBAC assignment"
+  type = string
+  default = null
+}
+
+variable "readers_scope" {
+  description = "Scope for reader RBAC assignment"
+  type = string
+  default = null
+}
+
+

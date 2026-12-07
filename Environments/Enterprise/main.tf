@@ -36,3 +36,20 @@ module "Networking" {
     vnet2_peering = var.vnet2_peering
 
 }
+
+module "Identity" {
+    source = "../../Modules/Identity"
+    subscription_id = var.subscription_id
+    lz_owner_display_name = var.lz_owner_display_name
+    lz_contributors_display_name = var.lz_contributors_display_name
+    lz_readers_display_name = var.lz_readers_display_name
+    lz_owner_role_name = var.lz_owner_role_name
+    lz_contributors_role_name = var.lz_contributors_role_name
+    lz_readers_role_name = var.lz_readers_role_name
+    
+    ###V2 RBAC
+
+    owners_scope = var.owner_scope
+    contributors_scope = var.contributors_scope
+    readers_scope = var.readers_scope
+} 

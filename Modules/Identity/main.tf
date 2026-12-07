@@ -19,19 +19,19 @@ data "azurerm_subscription" "current" {
 }
 
 resource "azurerm_role_assignment" "lz_owner_role_assignment" {
-  scope                = data.azurerm_subscription.current.id
+  scope                = var.owner_scope != null ? var.owner_scope : data.azurerm_subscription.current.id 
   role_definition_name = "Owner"
   principal_id         = azuread_group.lz_owner.id
 }
 
 resource "azurerm_role_assignment" "lz_contributors_role_assignment" {
-  scope                = data.azurerm_subscription.current.id
+  scope                = var.contributors_scope != null ? var.contributors_scope : data.azurerm_subscription.current.id
   role_definition_name = "Contributor"
   principal_id         = azuread_group.lz_contributors.id
 }
 
 resource "azurerm_role_assignment" "lz_readers_role_assignment" {
-  scope                = data.azurerm_subscription.current.id
+  scope                = var.readers_scope != null ? var.readers_scope : data.azurerm_subscription.current.id 
   role_definition_name = "Reader"
   principal_id         = azuread_group.lz_readers.id
 }
