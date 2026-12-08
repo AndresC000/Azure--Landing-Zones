@@ -23,4 +23,12 @@ variable "cost_center" {
   type        = string
 }
 
+variable "environment_tag_effect" {
+  description = "Effect of the Environment tag policy"
+  type = string
+  default = "audit"
+}
+
+
+
  

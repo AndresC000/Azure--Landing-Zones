@@ -49,7 +49,19 @@ module "Identity" {
     
     ###V2 RBAC
 
-    owners_scope = var.owner_scope
+    owner_scope = var.owner_scope
     contributors_scope = var.contributors_scope
     readers_scope = var.readers_scope
 } 
+
+module "Governance" {
+  source = "../../Modules/Governance"
+
+  subscription_id = var.subscription_id
+  environment = var.environment
+  owner = var.owner
+  business_unit = var.business_unit
+  cost_center = var.cost_center
+
+  environment_tag_effect = var.environment_tag_effect
+}

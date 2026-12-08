@@ -10,7 +10,7 @@ resource "azurerm_policy_definition" "require_environment_tag" {
       "exists": false
     },
     "then": {
-      "effect": "audit"
+      "effect": var.environment_tag_effect
     }
   })
 }
