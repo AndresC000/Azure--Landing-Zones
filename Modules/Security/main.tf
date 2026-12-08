@@ -20,18 +20,17 @@ resource "azurerm_management_lock" "key_vault_lock" {
 }
 
 resource "azurerm_security_center_subscription_pricing" "keyvault" {
-  count = var.enable_defender ? 1 : 0
+  count = (var.enable_defender_keyvault != null ? (var.enable_defender_keyvault ? 1 : 0) : (var.enable_defender ? 1 : 0))
   resource_type = "KeyVaults"
   tier = "Standard"
-  
 }
 resource "azurerm_security_center_subscription_pricing" "storage" {
-  count = var.enable_defender ? 1 : 0
+  count = (var.enable_defender_storage !=null ? (var.enable_defender_storage ? 1 : 0) : (var.enable_defender ? 1 : 0))
   resource_type = "StorageAccounts"
   tier = "Standard"
 }
 resource "azurerm_security_center_subscription_pricing" "virtualmachines" {
-  count = var.enable_defender ? 1 : 0
+  count = (var.enable_defender_virtualmachines !=null ? (var.enable_defender_virtualmachines ? 1 : 0) : (var.enable_defender ? 1 : 0))
   resource_type = "VirtualMachines"
   tier = "Standard"
   

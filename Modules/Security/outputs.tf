@@ -12,12 +12,12 @@ output "key_vault_lock_id" {
 
 
 output "security_center_pricing_keyvault_id" {
-  value = var.enable_defender ? azurerm_security_center_subscription_pricing.keyvault[0].id : null
+  value = try(azurerm_security_center_subscription_pricing.keyvault[0].id, null)
 }
 
 
 output "security_center_pricing_storage_id" {
-  value = var.enable_defender ? azurerm_security_center_subscription_pricing.storage[0].id : null
+  value = try(azurerm_security_center_subscription_pricing.storage[0].id, null)
 }
 
 output "security_center_pricing_virtualmachines_id" { 

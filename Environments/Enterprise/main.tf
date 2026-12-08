@@ -65,3 +65,19 @@ module "Governance" {
 
   environment_tag_effect = var.environment_tag_effect
 }
+
+module "Security" {
+  source = "../../Modules/Security"
+  location = var.location
+  resource_group_name = module.Naming.resource_group_name
+  key_vault_name = var.key_vault_name
+  key_vault_lock_name = var.key_vault_lock_name
+  enable_purge_protection = var.enable_purge_protection
+  enable_key_vault_lock = var.enable_key_vault_lock
+  enable_defender = var.enable_defender
+  enable_defender_keyvault = var.enable_defender_keyvault
+  enable_defender_storage = var.enable_defender_storage
+  enable_defender_virtualmachines = var.enable_defender_virtualmachines
+}
+
+

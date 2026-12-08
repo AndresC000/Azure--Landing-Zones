@@ -34,3 +34,26 @@ variable "enable_defender" {
   default     = false
 }
 
+
+##v2 Enterprise
+variable "enable_defender_keyvault" {
+  description = "Enable Defender for KeyVault"
+  type = bool
+  default = null
+}
+
+variable "enable_defender_storage" {
+  description = "Enable Defender fot Storage"
+  type = bool
+  default = null
+}
+
+variable "enable_defender_virtualmachines" {
+  description = "Enable Defender for Vitual Machines"
+  type = bool
+  default = null
+}
+
+
+
+
