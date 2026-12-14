@@ -12,3 +12,10 @@ variable "log_analytics_name" {
     description = "The name of the Azure Log Analytics workspace."
     type        = string
 }
+
+
+variable "retention_in_days"{
+    description = "Retention period for Log Analitycs Workspace"
+    type = number
+    default = 30
+}

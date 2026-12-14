@@ -80,4 +80,26 @@ module "Security" {
   enable_defender_virtualmachines = var.enable_defender_virtualmachines
 }
 
+module "Logging"{
+  source = "../../Modules/Logging"
 
+  location = var.location
+  resource_group_name = module.Subscription.resource_group_name
+  log_analytics_name = module.Naming.log_analytics_workspace_name
+  retention_in_days = var.retention_in_days
+}
+
+module "Monitoring" {
+  source = "../../Modules/Monitoring"
+
+  resource_group_name = module.Subscription.resource_group_name
+  action_group_name = var.action_group_name
+  action_group_short_name = var.action_group_short_name
+  email_receiver_name = var.email_receiver_name
+  email_address = var.email_address
+  monitoring_diagnostic_setting_name = var.monitoring_diagnostic_setting_name
+  enable_keyvault_diagnostic = var.enable_keyvault_diagnostic
+  key_vault_id = module.Security.key_vault_id
+  log_analytics_id = module.Logging.log_analytics_id
+
+}

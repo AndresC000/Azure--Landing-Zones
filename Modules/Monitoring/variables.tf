@@ -23,3 +23,26 @@ variable "email_address" {
   type        = string
 }
 
+##monitoring v2
+
+variable "monitoring_diagnostic_setting_name" {
+  description = "Name for monitoring diagnostic setting"
+  type = string
+}
+variable "enable_keyvault_diagnostic" {
+  type = bool
+  default = false
+}
+
+##target resource 
+variable "key_vault_id"{
+  description = "Id for key resource to Security"
+  type = string
+  default = null
+}
+##storage account
+variable "log_analytics_id"{
+  description = "Id to campure metrics for Logging"
+  type = string
+  default = null
+}

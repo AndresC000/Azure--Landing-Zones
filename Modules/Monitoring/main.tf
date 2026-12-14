@@ -10,3 +10,17 @@ resource "azurerm_monitor_action_group" "action_group" {
 
   }
 }
+resource "azurerm_monitor_diagnostic_setting" "keyvault_montoring" {
+  count = var.enable_keyvault_diagnostic ? 1 : 0
+  name               = var.monitoring_diagnostic_setting_name
+  target_resource_id = var.key_vault_id
+  storage_account_id = var.log_analytics_id
+
+  enabled_log {
+    category = "AuditEvent"
+  }
+
+  enabled_metric {
+    category = "AllMetrics"
+  }
+}

@@ -177,8 +177,6 @@ variable "enable_defender" {
   default     = false
 }
 
-
-##v2 Enterprise
 variable "enable_defender_keyvault" {
   description = "Enable Defender for KeyVault"
   type = bool
@@ -196,6 +194,73 @@ variable "enable_defender_virtualmachines" {
   type = bool
   default = null
 }
+
+###Logging
+
+variable "log_analytics_name" {
+    description = "The name of the Azure Log Analytics workspace."
+    type        = string
+}
+
+
+variable "retention_in_days"{
+    description = "Retention period for Log Analitycs Workspace"
+    type = number
+    default = 30
+}
+
+##Monitoring
+
+variable "resource_group_name" {
+  description = "The name of the resource group"
+  type        = string
+}
+
+variable "action_group_name" {
+  description = "The name of the action group"
+  type        = string
+}
+
+variable "action_group_short_name" {
+  description = "The short name of the action group"
+  type        = string
+}
+
+variable "email_receiver_name" {
+  description = "The name of the email receiver"
+  type        = string
+}
+
+variable "email_address" {
+  description = "The email address for the email receiver"
+  type        = string
+}
+
+##monitoring v2
+
+variable "monitoring_diagnostic_setting_name" {
+  description = "Name for monitoring diagnostic setting"
+  type = bool
+  default = false
+}
+variable "enable_keyvault_diagnostic" {
+  type = bool
+  default = false
+}
+
+##target resource 
+variable "key_vault_id"{
+  description = "Id for key resource to Security"
+  type = string
+  default = null
+}
+##storage account
+variable "log_analytics_id"{
+  description = "Id to campure metrics for Logging"
+  type = string
+  default = null
+}
+
 
 
 
