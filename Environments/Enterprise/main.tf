@@ -103,3 +103,14 @@ module "Monitoring" {
   log_analytics_id = module.Logging.log_analytics_id
 
 }
+
+
+module "FinOps" {
+  source = "../../Modules/FinOps"
+  subscription_id = var.subscription_id
+  budget_name = module.Naming.budget_name
+  budget_amount = var.budget_amount
+  contact_email = module.Monitoring.email_address
+  start_date = var.start_date
+  end_date = var.end_date  
+}
