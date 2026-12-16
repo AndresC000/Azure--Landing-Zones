@@ -57,3 +57,5 @@ variable "vnet2_peering" {
   description = "Name: spoke - hub"
   type        = string
 }
+
+

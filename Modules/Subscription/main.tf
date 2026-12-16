@@ -11,3 +11,15 @@ resource "azurerm_resource_group" "resource_group_name" {
   name     = var.resource_group_name
   location = var.location
 }
+
+resource "azurerm_resource_group" "resource_group_secondary_region" {
+  count = var.secondary_region != null ? 1 : 0
+  name = "${var.resource_group_name}-secondary"
+  location = var.secondary_region
+}
+
+resource "azurerm_resource_group" "resource_group_third_region" {
+  count = var.third_region != null ? 1 : 0
+  name = "${var.resource_group_name}-third"
+  location = var.third_region
+}

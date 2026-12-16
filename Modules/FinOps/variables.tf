@@ -3,12 +3,12 @@ variable "subscription_id" {
   type        = string
 }
 
-variable "budget_name" {
+variable "subscription_budget_name" {
   description = "The name of the budget to be created."
   type        = string
 }
 
-variable "budget_amount" {
+variable "subscription_budget_amount" {
   description = "The amount for the budget."
   type        = number
 }
@@ -18,11 +18,40 @@ variable "contact_email" {
   type        = string
 }
 
-variable "start_date" {
-  description = "The start date for the budget period in YYYY-MM-DD format."
-  type        = string
+
+###Resource Group
+variable "resource_group_id" {
+  type = string
 }
-variable "end_date" {
-  description = "The end date for the budget period in YYYY-MM-DD format."
-  type        = string
+
+variable "value_rg" {
+  type = list(string)
+}
+
+variable "rg_budget_name" {
+  type = string
+}
+
+variable "rg_budget_amount" {
+  type = string
+}
+
+variable "resource_type" {
+  type = string
+  
+}
+
+
+###Management
+
+variable "management_id" {
+  type = string
+}
+
+variable "management_budget_name" {
+  type = string
+}
+
+variable "managemenet_budget_amount" {
+  type = string
 }

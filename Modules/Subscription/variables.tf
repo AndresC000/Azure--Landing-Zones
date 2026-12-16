@@ -23,3 +23,15 @@ variable "create_management_group" {
     type = bool
     default = true
 }
+
+variable "secondary_region"{
+    description = "Secondary region to Resource Groups"
+    type = string
+    default = null
+}
+
+variable "third_region"{
+    description = "third region to Resource Groups"
+    type = string
+    default = null
+}
