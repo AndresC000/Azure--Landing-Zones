@@ -318,5 +318,32 @@ module "Backup"{
   backup_policy_vm_name = var.backup_policy_vm_name
 }
 
+module "DisasterRecovery_R1" {
+  source = "../../Modules/DisasterRecovery"
+resource_group_name = module.Subscription.second_resource_group_name
+recovery_vault_id_name = module.Backup.recovery_vault_name
+location = module.Subscription.resource_group_location
 
+}
+
+module "DisasterRecovery_R2" {
+  source = "../../Modules/DisasterRecovery"
+  resource_group_name = module.Subscription.second_resource_group_name
+  recovery_vault_id_name = module.Backup.recovery_vault_name
+  location = module.Subscription.second_resource_group_location
+}
+
+module "DR_policy_mapping" {
+  source = "../../Modules/DR_policy_mapping"
+  resource_group_name = module.Subscription.second_resource_group_name
+  recovery_vault_id_name = module.Backup.recovery_vault_name
+  recovery_fabric_name = module.DisasterRecovery_R1.recovery_fabric_name
+  recovery_source_protection_container_name = module.DisasterRecovery_R1.recovery_source_protection_container_name
+  recovery_target_protection_container_id = module.DisasterRecovery_R2.recovery_source_protection_container_id
+}
+
+module "SIEM" {
+  source = "../../Modules/SIEM"
+  law_id = module.Logging.log_analytics_id
+}
 

@@ -27,7 +27,7 @@ resource "azurerm_policy_definition" "location_create_resource" {
     "if": {
         "not": {
           "field" : "location"
-          notIn  : var.allow_locations
+          "notIn"  : var.allow_locations
         }
     },
     "then": {
