@@ -1,7 +1,7 @@
 ##Location
 variable "location" {
   type = string
-  
+
 }
 ##NAMING
 variable "company" {
@@ -27,16 +27,16 @@ variable "create_management_group" {
   type    = bool
   default = true
 }
-variable "secondary_region"{
-    description = "Secondary region to Resource Groups"
-    type = string
-    default = null
+variable "secondary_region" {
+  description = "Secondary region to Resource Groups"
+  type        = string
+  default     = null
 }
 
-variable "third_region"{
-    description = "third region to Resource Groups"
-    type = string
-    default = null
+variable "third_region" {
+  description = "third region to Resource Groups"
+  type        = string
+  default     = null
 }
 
 ##Networking
@@ -89,8 +89,8 @@ variable "vnet2_peering" {
   type        = string
 }
 
-  ##Networking-Secondary_region
-    ###secondary_region_Hub
+##Networking-Secondary_region
+###secondary_region_Hub
 variable "secondary_region_hub_vnet_name" {
   description = "Name to Hub VirtualNetwork"
   type        = string
@@ -109,7 +109,7 @@ variable "secondary_region_address_prefix_vnet_hub" {
 }
 
 
-    ###secondary_region_Spoke
+###secondary_region_Spoke
 variable "secondary_region_spoke_vnet_name" {
   description = "Name to Spoke VirtualNetwork"
   type        = string
@@ -127,7 +127,7 @@ variable "secondary_region_address_prefix_vnet_spoke" {
   type        = list(string)
 }
 
-    ###Secondary_region_Vnet-peering
+###Secondary_region_Vnet-peering
 variable "secondary_region_vnet1_peering" {
   description = "Name: hub - spoke"
   type        = string
@@ -138,8 +138,8 @@ variable "secondary_region_vnet2_peering" {
   type        = string
 }
 
-  ##NETWORKING_THIRD_REGION
-    ###third_region_Hub
+##NETWORKING_THIRD_REGION
+###third_region_Hub
 variable "third_region_hub_vnet_name" {
   description = "Name to Hub VirtualNetwork"
   type        = string
@@ -158,7 +158,7 @@ variable "third_region_address_prefix_vnet_hub" {
 }
 
 
-    ###third_region_Spoke
+###third_region_Spoke
 variable "third_region_spoke_vnet_name" {
   description = "Name to Spoke VirtualNetwork"
   type        = string
@@ -176,7 +176,7 @@ variable "third_region_address_prefix_vnet_spoke" {
   type        = list(string)
 }
 
-    ###third_region_Vnet-peering
+###third_region_Vnet-peering
 variable "third_region_vnet1_peering" {
   description = "Name: hub - spoke"
   type        = string
@@ -194,7 +194,7 @@ variable "hub_bvnet_name" {}
 ###Vpn_gateway
 variable "vpn_gateway_name" {
   description = "Name to VPN-Gateway"
-  type = string
+  type        = string
 }
 
 
@@ -207,17 +207,17 @@ variable "subnet_ip_gateway_prefix" {
 }
 
 variable "onpremise_public_ip" {
-    type =string
-  
+  type = string
+
 }
 
 ##Local Network "Onpremises"
-variable "local_network_address_space"{
-    type = list(string)
+variable "local_network_address_space" {
+  type = list(string)
 }
 
 variable "shared_key" {
-  type = string
+  type      = string
   sensitive = true
 }
 
@@ -265,7 +265,7 @@ variable "remote_virtual_network_1" {
 ##Restricciones de conexion Vpn Gateway
 
 variable "allow_gateway_transit" {
- type = bool
+  type = bool
 }
 
 variable "remote_gateways" {
@@ -306,20 +306,20 @@ variable "lz_readers_role_name" {
 ### RBAC Avanzado
 variable "owner_scope" {
   description = "Scope for owner RBAC assignment"
-  type = string
-  default = null
+  type        = string
+  default     = null
 }
 
 variable "contributors_scope" {
   description = "Scope for contributors RBAC assignment"
-  type = string
-  default = null
+  type        = string
+  default     = null
 }
 
 variable "readers_scope" {
   description = "Scope for reader RBAC assignment"
-  type = string
-  default = null
+  type        = string
+  default     = null
 }
 
 ###Governance##
@@ -341,15 +341,15 @@ variable "cost_center" {
 
 variable "environment_tag_effect" {
   description = "Effect of the Environment tag policy"
-  type = string
-  default = "audit"
+  type        = string
+  default     = "audit"
 }
 
 
 ##set policy
 
 variable "set_policy_name" {
-  type = string  
+  type = string
 }
 
 
@@ -366,9 +366,9 @@ variable "policy_remediation_name" {
 ##Allow locations
 
 variable "allow_locations" {
-  type = list(string)
-  default = [ ]
-  
+  type    = list(string)
+  default = []
+
 }
 
 ##policy reference 
@@ -377,7 +377,7 @@ variable "policy_assigment_2_name" {
 }
 
 variable "enable_advance_governance" {
-  type = bool
+  type    = bool
   default = false
 }
 
@@ -403,19 +403,19 @@ variable "source_address_prefix" {
 }
 
 variable "destination_address_prefix" {
-    type = string
+  type = string
 }
 
 ###Security###
 
 variable "key_vault_name" {
-    description = "The name of the Key Vault."
-    type        = string
+  description = "The name of the Key Vault."
+  type        = string
 }
 
 variable "key_vault_lock_name" {
-    description = "The name of the management lock."
-    type        = string
+  description = "The name of the management lock."
+  type        = string
 }
 
 variable "enable_purge_protection" {
@@ -438,34 +438,34 @@ variable "enable_defender" {
 ##v2 Enterprise
 variable "enable_defender_keyvault" {
   description = "Enable Defender for KeyVault"
-  type = bool
-  default = null
+  type        = bool
+  default     = null
 }
 
 variable "enable_defender_storage" {
   description = "Enable Defender fot Storage"
-  type = bool
-  default = null
+  type        = bool
+  default     = null
 }
 
 variable "enable_defender_virtualmachines" {
   description = "Enable Defender for Vitual Machines"
-  type = bool
-  default = null
+  type        = bool
+  default     = null
 }
 
 ##Logging##
 
 variable "log_analytics_name" {
-    description = "The name of the Azure Log Analytics workspace."
-    type        = string
+  description = "The name of the Azure Log Analytics workspace."
+  type        = string
 }
 
 
-variable "retention_in_days"{
-    description = "Retention period for Log Analitycs Workspace"
-    type = number
-    default = 30
+variable "retention_in_days" {
+  description = "Retention period for Log Analitycs Workspace"
+  type        = number
+  default     = 30
 }
 
 ##Monitoring###
@@ -493,24 +493,24 @@ variable "email_address" {
 
 variable "monitoring_diagnostic_setting_name" {
   description = "Name for monitoring diagnostic setting"
-  type = string
+  type        = string
 }
 variable "enable_keyvault_diagnostic" {
-  type = bool
+  type    = bool
   default = false
 }
 
 ##target resource 
-variable "key_vault_id"{
+variable "key_vault_id" {
   description = "Id for key resource to Security"
-  type = string
-  default = null
+  type        = string
+  default     = null
 }
 ##storage account
-variable "log_analytics_id"{
+variable "log_analytics_id" {
   description = "Id to campure metrics for Logging"
-  type = string
-  default = null
+  type        = string
+  default     = null
 }
 
 
@@ -553,7 +553,7 @@ variable "rg_budget_amount" {
 
 variable "resource_type" {
   type = string
-  
+
 }
 
 ###Management
@@ -580,18 +580,18 @@ variable "recovery_services_vault_name" {
 ### Backup Policy vm
 
 variable "backup_policy_vm_name" {
-    type = string
+  type = string
 }
-    
+
 ##DisasterRecovery###
 ## regiones
-  variable "resource_group_name" {
-  type = string 
-  }
-##Site recovery fabric
-  variable "recovery_vault_id_name" {
+variable "resource_group_name" {
   type = string
-  }
+}
+##Site recovery fabric
+variable "recovery_vault_id_name" {
+  type = string
+}
 
 ###DR_policy_mapping
 
@@ -600,8 +600,8 @@ variable "recovery_source_protection_container_name" {
 }
 
 variable "recovery_target_protection_container_id" {
-    type = string
-  
+  type = string
+
 }
 
 ###SIEM
